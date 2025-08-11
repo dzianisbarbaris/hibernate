@@ -1,5 +1,6 @@
 package by.savik.service;
 
+import by.savik.model.Author;
 import by.savik.model.Book;
 import by.savik.model.BookDetails;
 import by.savik.model.Review;
@@ -8,6 +9,7 @@ import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class BookService {
     private final BookRepository repository;
@@ -21,20 +23,9 @@ public class BookService {
         return repository.findAllBooks();
     }
 
-
-    @Transactional
-    public Book autoUpdateBook(Long id, String newTitle, String newAuthor){
-        return repository.autoUpdateBook(id, newTitle, newAuthor);
-    }
-
     @Transactional
     public void removeBook(Long id) {
         repository.deleteBook(id);
-    }
-
-    @Transactional
-    public List<Book> findByAuthor(String author){
-        return repository.findByAuthor(author);
     }
 
     @Transactional
@@ -43,8 +34,8 @@ public class BookService {
     }
 
     @Transactional
-    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews){
-        return repository.saveBookWithDetails(book, bookDetails, reviews);
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews, Set<Author> authors){
+        return repository.saveBookWithDetails(book, bookDetails, reviews, authors);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId){

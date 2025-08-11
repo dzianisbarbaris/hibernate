@@ -3,11 +3,12 @@ package by.savik.model;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "book")
-@NamedQuery(name = "Book.findByAuthor", query = "SELECT b FROM Book b WHERE b.author = :author")
 @NamedQuery(name = "Book.findByTitle", query = "SELECT b FROM Book b WHERE b.title = :title")
 public class Book {
     @Id
@@ -17,8 +18,6 @@ public class Book {
     @Column(nullable = false)
     private String title;
 
-    private String author;
-
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @JoinColumn(name = "details_id", nullable = false)
     private BookDetails bookDetails;
@@ -26,12 +25,20 @@ public class Book {
     @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
+    @ManyToMany(cascade = {CascadeType.PERSIST, CascadeType.MERGE}, fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "book_author",
+            joinColumns = @JoinColumn (name = "book_id"),
+            inverseJoinColumns = @JoinColumn (name = "author_id")
+    )
+
+    private Set<Author> authors = new HashSet<>();
+
     public Book() {
     }
 
-    public Book(String title, String author) {
+    public Book(String title) {
         this.title = title;
-        this.author = author;
     }
 
     public Long getId() {
@@ -42,12 +49,12 @@ public class Book {
         return title;
     }
 
-    public String getAuthor() {
-        return author;
-    }
-
     public List<Review> getReviews() {
         return reviews;
+    }
+
+    public Set<Author> getAuthors() {
+        return authors;
     }
 
     public void setId(long id) {
@@ -62,10 +69,6 @@ public class Book {
         this.title = title;
     }
 
-    public void setAuthor(String author) {
-        this.author = author;
-    }
-
     public void setBookDetails(BookDetails bookDetails) {
         this.bookDetails = bookDetails;
     }
@@ -74,12 +77,15 @@ public class Book {
         this.reviews = reviews;
     }
 
+    public void setAuthors(Set<Author> authors) {
+        this.authors = authors;
+    }
+
     @Override
     public String toString() {
         return "Book{" +
                 "id=" + id +
                 ", title='" + title + '\'' +
-                ", author='" + author + '\'' +
                 '}';
     }
 }

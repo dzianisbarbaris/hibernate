@@ -1,5 +1,6 @@
 package by.savik.repository;
 
+import by.savik.model.Author;
 import by.savik.model.Book;
 import by.savik.model.BookDetails;
 import by.savik.model.Review;
@@ -10,6 +11,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class BookRepository {
     private static final Logger logger = LogManager.getLogger(BookRepository.class);
@@ -25,17 +27,6 @@ public class BookRepository {
     }
 
 
-    public Book autoUpdateBook(Long id, String newTitle, String newAuthor){
-        logger.info("Updating book with ID: {}", id);
-        Book book = em.find(Book.class, id);
-        if (book != null) {
-            book.setTitle(newTitle);
-            book.setAuthor(newAuthor);
-            logger.info("Modified book in context: {}", book);
-        }
-        return book;
-    }
-
     public void deleteBook(Long id){
         logger.info("Delete book with ID: {}", id);
         Book book = em.find(Book.class, id);
@@ -50,18 +41,15 @@ public class BookRepository {
                 .setParameter("title", "%" + title + "%").getResultList();
     }
 
-    public List<Book> findByAuthor (String author){
-     return em.createNamedQuery("Book.findByAuthor", Book.class)
-             .setParameter("author", author).getResultList();
-    }
-
     public List<Book> findByTitleByQuery(String title){
         return em.createNamedQuery("Book.findByTitle", Book.class)
                 .setParameter("title",title).getResultList();
     }
 
-    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews){
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews, Set<Author> authors){
         book.setBookDetails(bookDetails);
+        book.setAuthors(authors);
+        authors.forEach(author -> author.getBooks().add(book));
         book.setReviews(reviews);
         reviews.forEach(review -> review.setBook(book));
         //bookDetails.setBook(book);

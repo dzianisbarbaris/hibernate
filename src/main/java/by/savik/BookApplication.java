@@ -1,6 +1,7 @@
 package by.savik;
 
 import by.savik.config.BookModule;
+import by.savik.model.Author;
 import by.savik.model.Book;
 import by.savik.model.BookDetails;
 import by.savik.model.Review;
@@ -14,6 +15,7 @@ import org.apache.logging.log4j.Logger;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 public class BookApplication {
     private static final Logger logger = LogManager.getLogger(BookApplication.class);
@@ -25,10 +27,11 @@ public class BookApplication {
         BookService service = injector.getInstance(BookService.class);
 
         try {
-            Book book1 = new Book("Война и война", "Лев Толстой");
-            BookDetails bookDetails = new BookDetails("978-625-75434344-5-77", 1869);
+            Book book1 = new Book("Мир и мир");
+            BookDetails bookDetails = new BookDetails("978-625-754344-5-77", 1869);
             List<Review> reviews = Arrays.asList(new Review("Отличная книга", 5), new Review("Странная книга", 4));
-            service.saveBookWithDetails(book1, bookDetails, reviews);
+            Set<Author> authors = Set.of(new Author("Лев толстой"));
+            service.saveBookWithDetails(book1, bookDetails, reviews, authors);
             logger.info("Created Book with ID: {}", book1.getId());;
             logger.info("Книги сохранены");
             Optional<Book> bookWithDetails = service.findBookWithDetails(2L);
