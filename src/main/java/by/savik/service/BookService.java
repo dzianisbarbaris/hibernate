@@ -2,6 +2,7 @@ package by.savik.service;
 
 import by.savik.model.Book;
 import by.savik.model.BookDetails;
+import by.savik.model.Review;
 import by.savik.repository.BookRepository;
 import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
@@ -42,8 +43,8 @@ public class BookService {
     }
 
     @Transactional
-    public Book saveBookWithDetails(Book book, BookDetails bookDetails){
-        return repository.saveBookWithDetails(book, bookDetails);
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews){
+        return repository.saveBookWithDetails(book, bookDetails, reviews);
     }
 
     public Optional<Book> findBookWithDetails(Long bookId){

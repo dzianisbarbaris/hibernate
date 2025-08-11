@@ -2,6 +2,7 @@ package by.savik.repository;
 
 import by.savik.model.Book;
 import by.savik.model.BookDetails;
+import by.savik.model.Review;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import org.apache.logging.log4j.LogManager;
@@ -59,8 +60,10 @@ public class BookRepository {
                 .setParameter("title",title).getResultList();
     }
 
-    public Book saveBookWithDetails(Book book, BookDetails bookDetails){
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails, List<Review> reviews){
         book.setBookDetails(bookDetails);
+        book.setReviews(reviews);
+        reviews.forEach(review -> review.setBook(book));
         //bookDetails.setBook(book);
         return em.merge(book);
     }

@@ -2,6 +2,9 @@ package by.savik.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "book")
 @NamedQuery(name = "Book.findByAuthor", query = "SELECT b FROM Book b WHERE b.author = :author")
@@ -19,6 +22,9 @@ public class Book {
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
     @JoinColumn(name = "details_id", nullable = false)
     private BookDetails bookDetails;
+
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<Review> reviews = new ArrayList<>();
 
     public Book() {
     }
@@ -40,6 +46,10 @@ public class Book {
         return author;
     }
 
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
     public void setId(long id) {
         this.id = id;
     }
@@ -58,6 +68,10 @@ public class Book {
 
     public void setBookDetails(BookDetails bookDetails) {
         this.bookDetails = bookDetails;
+    }
+
+    public void setReviews(List<Review> reviews) {
+        this.reviews = reviews;
     }
 
     @Override
