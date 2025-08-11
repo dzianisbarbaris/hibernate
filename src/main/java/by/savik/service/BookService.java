@@ -1,6 +1,7 @@
 package by.savik.service;
 
 import by.savik.model.Book;
+import by.savik.model.BookDetails;
 import by.savik.repository.BookRepository;
 import com.google.inject.persist.Transactional;
 import jakarta.inject.Inject;
@@ -19,26 +20,6 @@ public class BookService {
         return repository.findAllBooks();
     }
 
-    public Optional<Book> findBookById (Long id) {
-        return repository.findById(id);
-    }
-
-    @Transactional
-    public Book saveBook(Book book) {
-        return repository.saveBook(book);
-    }
-
-    @Transactional
-    public Optional<Book> updateBook(Long id, String newTitle){
-        Optional<Book> byId = repository.findById(id);
-        if(byId.isPresent()){
-            Book book = byId.get();
-            book.setTitle(newTitle);
-            Book save = repository.saveBook(book);
-            return Optional.of(save);
-        }
-        return Optional.empty();
-    }
 
     @Transactional
     public Book autoUpdateBook(Long id, String newTitle, String newAuthor){
@@ -59,4 +40,19 @@ public class BookService {
     public List<Book> findByTitleByQuery(String author){
         return repository.findByTitleByQuery(author);
     }
+
+    @Transactional
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails){
+        return repository.saveBookWithDetails(book, bookDetails);
+    }
+
+    public Optional<Book> findBookWithDetails(Long bookId){
+        return repository.findBookWithDetails(bookId);
+    }
+
+    @Transactional
+    public void updateBookDetails(Long bookId, String isbnNew){
+        repository.updateBookDetails(bookId, isbnNew);
+    }
+
 }

@@ -1,6 +1,7 @@
 package by.savik.repository;
 
 import by.savik.model.Book;
+import by.savik.model.BookDetails;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import org.apache.logging.log4j.LogManager;
@@ -22,16 +23,6 @@ public class BookRepository {
         return em.createQuery("SELECT b FROM Book b", Book.class).getResultList();
     }
 
-    public Optional<Book> findById(Long id) {
-        Book book = em.find(Book.class, id);
-        return Optional.ofNullable(book);
-    }
-
-    public Book saveBook(Book book) {
-        logger.info("Create Book: {}", book);
-        em.persist(book);
-        return book;
-    }
 
     public Book autoUpdateBook(Long id, String newTitle, String newAuthor){
         logger.info("Updating book with ID: {}", id);
@@ -66,5 +57,24 @@ public class BookRepository {
     public List<Book> findByTitleByQuery(String title){
         return em.createNamedQuery("Book.findByTitle", Book.class)
                 .setParameter("title",title).getResultList();
+    }
+
+    public Book saveBookWithDetails(Book book, BookDetails bookDetails){
+        book.setBookDetails(bookDetails);
+        //bookDetails.setBook(book);
+        return em.merge(book);
+    }
+
+    public Optional<Book> findBookWithDetails(Long bookId){
+        Book book = em.find(Book.class, bookId);
+        return Optional.ofNullable(book);
+    }
+
+    public void updateBookDetails(Long bookId, String isbnNew){
+        Book book = em.find(Book.class, bookId);
+        if(book != null && book.getBookDetails() != null) {
+            book.getBookDetails().setIsbn(isbnNew);
+            em.merge(book);
+        }
     }
 }
