@@ -27,18 +27,34 @@ public class BookApplication {
         BookService service = injector.getInstance(BookService.class);
 
         try {
-            Book book1 = new Book("Мир и мир");
-            BookDetails bookDetails = new BookDetails("978-625-754344-5-77", 1869);
-            List<Review> reviews = Arrays.asList(new Review("Отличная книга", 5), new Review("Странная книга", 4));
-            Set<Author> authors = Set.of(new Author("Лев толстой"));
-            service.saveBookWithDetails(book1, bookDetails, reviews, authors);
-            logger.info("Created Book with ID: {}", book1.getId());;
-            logger.info("Книги сохранены");
-            Optional<Book> bookWithDetails = service.findBookWithDetails(2L);
-            List<Book> books = service.findAllBooks();
-            books.forEach(logger::info);
-
-
+//            Book book1 = new Book("Мир и мир");
+//            BookDetails bookDetails = new BookDetails("978-625-754344-5-77", 1869);
+//            List<Review> reviews = Arrays.asList(new Review("Отличная книга", 5), new Review("Странная книга", 4));
+//            Set<Author> authors = Set.of(new Author("Лев толстой"));
+//            service.saveBookWithDetails(book1, bookDetails, reviews, authors);
+//            logger.info("Created Book with ID: {}", book1.getId());;
+//            logger.info("Книги сохранены");
+//            Optional<Book> bookWithDetails = service.findBookWithDetails(2L);
+//            List<Book> books = service.findAllBooks();
+//            books.forEach(logger::info);
+            List<Book> booksByAuthor = service.findBooksByAuthor("Лев Толстой");
+            booksByAuthor.forEach(logger::info);
+            List<Book> booksByYear = service.findBookByYear(1869);
+            booksByYear.forEach(logger::info);
+            List<Book> bookByIsbn = service.findBookByIsbn("123456");
+            bookByIsbn.forEach(logger::info);
+            List<Review> reviewsByBookName = service.findReviewByBookId(1L);
+            reviewsByBookName.forEach(logger::info);
+            List<Review> reviewsByRating = service.findReviewByRating(5);
+            reviewsByRating.forEach(logger::info);
+            List<Book> booksByKeyword = service.findBookByKeyword("война");
+            booksByKeyword.forEach(logger::info);
+            long l = service.countReviewsByBookId(2L);
+            logger.info(l);
+            List<Book> booksWithoutReview = service.findBooksWithoutReview();
+            booksWithoutReview.forEach(logger::info);
+            List<Book> firstFiveBooksByYear = service.findFirstFiveBooksByYear();
+            firstFiveBooksByYear.forEach(logger::info);
 
         } catch (Exception e){
         logger.error("Ошибка в работе с БД", e);

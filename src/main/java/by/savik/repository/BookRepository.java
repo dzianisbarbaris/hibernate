@@ -6,6 +6,7 @@ import by.savik.model.BookDetails;
 import by.savik.model.Review;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -68,4 +69,82 @@ public class BookRepository {
             em.merge(book);
         }
     }
+
+    public List<Book> findBookWithDetailsByIsbn(String isbn){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b WHERE b.bookDetails.isbn = :isbn ORDER BY b.details.publicationYear DESC", Book.class);
+        query.setParameter("isbn", isbn);
+        return query.getResultList();
+    }
+
+    public long countBooksAfterYear(int year){
+        TypedQuery<Long> query = em.createQuery("SELECT COUNT b FROM Book b WHERE b.details.publicationYear > :year", Long.class);
+        query.setParameter("year", year);
+        return query.getSingleResult();
+    }
+
+    public List<Review> findReviewByBookId2(Long id){
+        TypedQuery<Review> query = em.createQuery("SELECT r from Review r WHERE r.book.id = :id", Review.class);
+        query.setParameter("id", id);
+        return query.getResultList();
+    }
+
+    public List<Author> findAuthorsByBookId(Long bookId){
+        TypedQuery<Author> query = em.createQuery("SELECT a FROM Author a JOIN a.books b WHERE b.id = :bookId", Author.class);
+        query.setParameter("bookId", bookId);
+        return query.getResultList();
+    }
+
+    public List<Book> findBooksByAuthor(String authorName) {
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b JOIN b.authors a WHERE a.name = :authorName ORDER BY b.title", Book.class);
+        query.setParameter("authorName", authorName);
+        return query.getResultList();
+    }
+
+    public List<Book> findBookByYear(int year){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b WHERE b.bookDetails.publicationYear = :year", Book.class);
+        query.setParameter("year", year);
+        return query.getResultList();
+    }
+
+    public List<Book> findBookByIsbn (String isbn){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b WHERE LOWER (b.bookDetails.isbn) LIKE LOWER(:isbn)", Book.class);
+        query.setParameter("isbn", "%" + isbn + "%");
+        return query.getResultList();
+    }
+
+    public List<Review> findReviewByBookId(Long id){
+        TypedQuery<Review> query = em.createQuery("SELECT r FROM Review r WHERE r.book.id = :id", Review.class);
+        query.setParameter("id", id);
+        return query.getResultList();
+    }
+
+    public List<Review> findReviewByRating(Integer rating){
+        TypedQuery<Review> query = em.createQuery("SELECT r FROM Review r WHERE r.rating = :rating", Review.class);
+        query.setParameter("rating", rating);
+        return query.getResultList();
+    }
+
+    public List<Book> findBookByKeyword(String keyWord){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b WHERE LOWER (b.title) LIKE LOWER (:keyWord) ORDER BY b.title", Book.class);
+        query.setParameter("keyWord", "%" + keyWord + "%");
+        return query.getResultList();
+    }
+
+    public long countReviewsByBookId(Long id){
+        TypedQuery<Long> query = em.createQuery("SELECT COUNT(r) FROM Review r WHERE r.book.id = :id", Long.class);
+        query.setParameter("id", id);
+        return query.getSingleResult();
+    }
+
+    public List<Book> findBooksWithoutReview(){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b LEFT JOIN b.reviews r WHERE r IS NULL ORDER BY b.title", Book.class);
+        return query.getResultList();
+    }
+
+    public List<Book> findFirstFiveBooksByYear(){
+        TypedQuery<Book> query = em.createQuery("SELECT b FROM Book b JOIN b.bookDetails d ORDER BY d.publicationYear DESC ", Book.class)
+                .setMaxResults(5);
+        return query.getResultList();
+    }
+
 }

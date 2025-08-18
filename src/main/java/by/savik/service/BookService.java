@@ -47,4 +47,48 @@ public class BookService {
         repository.updateBookDetails(bookId, isbnNew);
     }
 
+    @Transactional
+    public List<Book> findBooksByAuthor(String authorName) {
+    return repository.findBooksByAuthor(authorName);
+    }
+
+    @Transactional
+    public List<Book> findBookByYear(int year){
+        return repository.findBookByYear(year);
+    }
+
+    @Transactional
+    public List<Book> findBookByIsbn (String isbn){
+        return repository.findBookByIsbn(isbn);
+    }
+
+    @Transactional
+    public List<Review> findReviewByBookId(Long id){
+        return repository.findReviewByBookId(id);
+    }
+
+    @Transactional
+    public List<Review> findReviewByRating(Integer rating){
+        return repository.findReviewByRating(rating);
+    }
+
+    @Transactional
+    public List<Book> findBookByKeyword(String keyword){
+        return repository.findBookByKeyword(keyword);
+    }
+
+    @Transactional
+    public long countReviewsByBookId(Long id){
+        return repository.countReviewsByBookId(id);
+    }
+
+    @Transactional
+    public List<Book> findBooksWithoutReview(){
+        return repository.findBooksWithoutReview();
+    }
+
+    @Transactional
+    public List<Book> findFirstFiveBooksByYear(){
+        return repository.findFirstFiveBooksByYear();
+    }
 }
