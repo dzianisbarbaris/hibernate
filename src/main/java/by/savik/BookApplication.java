@@ -28,7 +28,12 @@ public class BookApplication {
         BookService service = injector.getInstance(BookService.class);
 
         try {
-
+            List<Book> booksBeforeYear = service.findBooksBeforeYear(1900);
+            booksBeforeYear.forEach(logger::info);
+            List<Book> booksByAuthorName = service.findBooksByAuthorName("Антон Чехов");
+            booksByAuthorName.forEach(logger::info);
+            List<Review> reviewByRating = service.findReviewByRating(4);
+            reviewByRating.forEach(logger::info);
 
         } catch (Exception e) {
             logger.error("Ошибка в работе с БД", e);
